@@ -21,6 +21,7 @@ from noshow.ai.interface import (
     PredictionResult,
     PredictorError,
     PredictorTimeoutError,
+    PredictorUnavailableError,
 )
 from noshow.data.repository import Repository
 from noshow.logging_setup import EventLog
@@ -184,8 +185,10 @@ class AppointmentService:
     ) -> tuple[PredictionResult | None, str | None]:
         if features is None:
             return None, "INSUFFICIENT_DATA"
-        if not self.settings.ai_enabled or self.predictor is None:
+        if not self.settings.ai_enabled:
             return None, "AI_DISABLED"
+        if self.predictor is None:  # enabled, but the provider failed to load (D-04)
+            return None, PredictorUnavailableError.reason
         if not self.breaker.allow_request():
             return None, "CIRCUIT_OPEN"
         future = self._pool.submit(self.predictor.predict, features)

@@ -1,0 +1,21 @@
+type,appointment_id,age,lead_days,sms_received,prior_appointments,prior_no_shows,p,rules_flag,y
+Missed: same-day no-show,5764453,44,0,0,25,0,0.014,0,1
+Missed: same-day no-show,5770273,48,0,0,27,2,0.024,1,1
+Missed: same-day no-show,5784267,46,0,0,76,2,0.025,1,1
+Missed: same-day no-show,5789968,59,0,0,61,2,0.025,1,1
+"Missed: first-time patient, short lead",5774752,65,1,0,0,0,0.139,0,1
+"Missed: first-time patient, short lead",5773586,74,1,0,0,0,0.142,0,1
+"Missed: first-time patient, short lead",5784470,76,1,0,0,0,0.144,0,1
+"Missed: first-time patient, short lead",5757926,69,1,0,0,0,0.144,0,1
+False alarm: long lead but attended,5650031,5,35,0,0,0,0.526,1,0
+False alarm: long lead but attended,5543943,46,63,0,0,0,0.514,1,0
+False alarm: long lead but attended,5609634,12,44,0,0,0,0.51,1,0
+False alarm: long lead but attended,5615953,13,38,0,0,0,0.506,1,0
+False alarm: repeat no-show patient attended,5787818,9,0,0,5,4,0.679,1,0
+False alarm: repeat no-show patient attended,5786125,9,0,0,5,4,0.679,1,0
+False alarm: repeat no-show patient attended,5767796,16,0,0,7,4,0.666,1,0
+False alarm: repeat no-show patient attended,5786143,10,0,0,6,5,0.655,1,0
+Missed: elderly with history of attending,5773468,72,0,0,3,0,0.031,0,1
+Missed: elderly with history of attending,5770627,77,0,0,2,0,0.031,0,1
+Missed: elderly with history of attending,5770628,77,0,0,2,0,0.031,0,1
+Missed: elderly with history of attending,5783033,78,0,0,1,0,0.033,0,1

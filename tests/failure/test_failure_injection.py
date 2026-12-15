@@ -111,3 +111,18 @@ def test_tc25_invalid_api_key_is_handled_and_not_leaked(repo, log, fake_server, 
     assert file_log.events[-1]["fallback_reason"] == "AI_AUTH_FAILED"
     assert secret not in (tmp_path / "ev.jsonl").read_text()
     assert secret not in repr(s)
+
+
+def test_tc25b_provider_failed_to_load_is_reported_as_unavailable(repo, log, settings):
+    """D-04 (found in the demo run): a missing model file was logged as AI_DISABLED."""
+    service = AppointmentService(repo, None, settings, log)
+    outcome = service.book(booking(), TODAY)
+    assert outcome.status == "BOOKED"
+    assert log.events[-1]["fallback_reason"] == "AI_UNAVAILABLE"
+
+
+def test_tc25c_switched_off_ai_is_reported_as_disabled(repo, log, settings):
+    off = Settings(**{**settings.__dict__, "ai_enabled": False})
+    service = AppointmentService(repo, None, off, log)
+    service.book(booking(), TODAY)
+    assert log.events[-1]["fallback_reason"] == "AI_DISABLED"

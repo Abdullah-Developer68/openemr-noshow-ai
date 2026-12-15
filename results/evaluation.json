@@ -1,0 +1,159 @@
+{
+  "dataset": {
+    "source": "Kaggle 'Medical Appointment No Shows' (joniarroba), 110,527 rows",
+    "rows_after_cleaning": 110521,
+    "removed": {
+      "negative_lead_time": 5,
+      "negative_age": 1
+    },
+    "split": {
+      "train": {
+        "rows": 63532,
+        "no_show_rate": 0.2095,
+        "from": "2016-04-29",
+        "to": "2016-05-19"
+      },
+      "validation": {
+        "rows": 20539,
+        "no_show_rate": 0.2008,
+        "from": "2016-05-20",
+        "to": "2016-05-31"
+      },
+      "test": {
+        "rows": 26450,
+        "no_show_rate": 0.1846,
+        "from": "2016-06-01",
+        "to": "2016-06-08"
+      }
+    }
+  },
+  "pilot": {
+    "train_rows": 6353,
+    "validation_auc": 0.7291,
+    "test_auc": 0.7153
+  },
+  "config": {
+    "seed": 42,
+    "model": "LightGBM LGBMClassifier",
+    "best_iteration": 163,
+    "train_rows": 63532,
+    "validation_auc": 0.7421,
+    "ai_flag_threshold": 0.35,
+    "rules_flag": "risk_points >= 2"
+  },
+  "metrics": {
+    "ai": {
+      "roc_auc": 0.7291,
+      "pr_auc": 0.3334,
+      "brier": 0.1362,
+      "flag_rate": 0.1606,
+      "precision": 0.3591,
+      "recall": 0.3124,
+      "f1": 0.3341
+    },
+    "rules": {
+      "roc_auc": 0.657,
+      "pr_auc": 0.2639,
+      "brier": 0.1739,
+      "flag_rate": 0.4659,
+      "precision": 0.2656,
+      "recall": 0.6704,
+      "f1": 0.3805
+    },
+    "ai_workload_matched": {
+      "flag_rate": 0.4659,
+      "precision": 0.2958,
+      "recall": 0.7466,
+      "f1": 0.4237
+    },
+    "always_show_baseline_accuracy": 0.8154
+  },
+  "bootstrap": {
+    "ai_auc_95ci": [
+      0.7219,
+      0.7357
+    ],
+    "rules_auc_95ci": [
+      0.6491,
+      0.6649
+    ],
+    "difference_95ci": [
+      0.0658,
+      0.0784
+    ]
+  },
+  "seed_variation": {
+    "test_auc_by_seed": {
+      "42": 0.7291,
+      "7": 0.7286,
+      "123": 0.7295,
+      "2024": 0.7287,
+      "99": 0.7293
+    },
+    "mean": 0.729,
+    "stdev": 0.0004
+  },
+  "policy_tiers": {
+    "LOW": {
+      "n": 22203,
+      "share": 0.8394,
+      "observed_no_show_rate": 0.1512
+    },
+    "MEDIUM": {
+      "n": 4235,
+      "share": 0.1601,
+      "observed_no_show_rate": 0.3589
+    },
+    "HIGH": {
+      "n": 12,
+      "share": 0.0005,
+      "observed_no_show_rate": 0.4167
+    }
+  },
+  "latency_and_resources": {
+    "requests": 1000,
+    "ai": {
+      "median_ms": 0.662,
+      "p95_ms": 0.997,
+      "max_ms": 25.636
+    },
+    "rules": {
+      "median_ms": 0.001,
+      "p95_ms": 0.001,
+      "max_ms": 0.011
+    },
+    "model_file_kb": 572.7,
+    "peak_rss_mb": 327.1,
+    "api_cost": "0 (model runs locally, no paid API)"
+  },
+  "feature_importance_gain_share": {
+    "lead_days": 0.729,
+    "age": 0.13,
+    "sms_received": 0.029,
+    "prior_no_shows": 0.027,
+    "weekday": 0.026,
+    "prior_appointments": 0.022,
+    "is_female": 0.011,
+    "scholarship": 0.009,
+    "hypertension": 0.007,
+    "alcoholism": 0.005,
+    "diabetes": 0.003,
+    "handicap": 0.002
+  },
+  "error_case_counts": {
+    "Missed: same-day no-show": 293,
+    "Missed: first-time patient, short lead": 735,
+    "False alarm: long lead but attended": 737,
+    "False alarm: repeat no-show patient attended": 193,
+    "Missed: elderly with history of attending": 219
+  },
+  "environment": {
+    "python": "3.12.3",
+    "lightgbm": "4.7.0",
+    "scikit_learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "cpu_count": 12,
+    "machine": "x86_64"
+  }
+}

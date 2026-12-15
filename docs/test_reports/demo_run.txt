@@ -1,0 +1,24 @@
+Seeded 60 patients into demo.sqlite3 (pid 1001..1060)
+== 1. Normal booking (AI enabled, provider=lightgbm)
+Request 4c89a2e01395: BOOKED
+  Appointment #260 saved
+  No-show risk: LOW p=0.34   [AI (lgbm-noshow-1.0)]
+  Review status: ACCEPTED
+== 2. Red-flag complaint (AI bypassed by deterministic rule)
+Request 8fe6da988ba9: EMERGENCY_REFERRAL
+  Note: Red-flag symptom 'chest pain': follow emergency protocol. AI was not used.
+== 3. Invalid input (rejected before the AI is called)
+Request 7018ff170c6e: REJECTED
+  Note: start_time: outside clinic hours 08:00-17:00
+== 4. Same booking with the model file missing (fallback path)
+Request c55d8ef97413: BOOKED
+  Appointment #261 saved
+  No-show risk: HIGH   [Standard method (rules)]
+  Review status: ACCEPTED
+  Note: AI assistant unavailable - the standard method was used.
+== 5. Event log written for this run
+{"ts": "2026-12-15T14:11:18.241+00:00", "event": "ai_decision", "request_id": "4c89a2e01395", "appointment_id": 260, "prediction_id": 1, "source": "AI", "model_version": "lgbm-noshow-1.0", "probability": 0.33633799753376203, "confidence": 0.663662002466238, "latency_ms": 7.607523992192, "risk_tier": "LOW", "review_status": "ACCEPTED", "fallback_reason": null, "breaker_state": "CLOSED", "complaint_hash": "2929fd1366872909"}
+{"ts": "2026-12-15T14:11:19.210+00:00", "event": "emergency_bypass", "request_id": "8fe6da988ba9", "red_flag": "chest pain", "complaint_hash": "23b86ec03fd7f151"}
+{"ts": "2026-12-15T14:11:20.145+00:00", "event": "booking_rejected", "request_id": "7018ff170c6e", "reason": "start_time: outside clinic hours 08:00-17:00"}
+{"ts": "2026-12-15T14:11:20.476+00:00", "event": "provider_load_failed", "reason": "AI_UNAVAILABLE"}
+{"ts": "2026-12-15T14:11:20.512+00:00", "event": "ai_decision", "request_id": "c55d8ef97413", "appointment_id": 261, "prediction_id": 2, "source": "RULES", "model_version": "rules-1.0", "probability": null, "confidence": null, "latency_ms": null, "risk_tier": "HIGH", "review_status": "ACCEPTED", "fallback_reason": "AI_DISABLED", "breaker_state": "CLOSED", "complaint_hash": "497e8faf96c58644"}

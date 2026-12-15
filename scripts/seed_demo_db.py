@@ -62,7 +62,9 @@ def main() -> None:
     parser.add_argument("--patients", type=int, default=300)
     args = parser.parse_args()
     Path(args.db).unlink(missing_ok=True)
-    pids = seed(Repository(args.db), args.patients)
+    repo = Repository(args.db)
+    repo.conn.execute("PRAGMA synchronous = OFF")  # demo data only: faster bulk load
+    pids = seed(repo, args.patients)
     print(f"Seeded {len(pids)} patients into {Path(args.db).name} (pid {pids[0]}..{pids[-1]})")
 
 

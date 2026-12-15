@@ -1,0 +1,228 @@
+### radon cc (cyclomatic complexity), production code
+noshow/cli.py
+    F 49:0 main - B (8)
+    F 34:0 render - B (6)
+    F 23:0 _service - A (3)
+noshow/logging_setup.py
+    C 13:0 EventLog - A (4)
+    M 14:4 EventLog.__init__ - A (3)
+    M 21:4 EventLog.write - A (3)
+noshow/data/repository.py
+    C 17:0 Repository - A (2)
+    M 18:4 Repository.__init__ - A (2)
+    M 81:4 Repository.add_patient - A (2)
+    M 125:4 Repository.insert_prediction - A (2)
+    M 136:4 Repository.update_prediction - A (2)
+    M 144:4 Repository.add_audit - A (2)
+    M 166:4 Repository.table_snapshot - A (2)
+    F 13:0 _now - A (1)
+    M 28:4 Repository._one - A (1)
+    M 32:4 Repository._all - A (1)
+    M 36:4 Repository.patient - A (1)
+    M 39:4 Repository.user - A (1)
+    M 42:4 Repository.slot_taken - A (1)
+    M 50:4 Repository.overbooks_in_session - A (1)
+    M 58:4 Repository.attendance_history - A (1)
+    M 68:4 Repository.prediction - A (1)
+    M 73:4 Repository.pending_reviews - A (1)
+    M 89:4 Repository.add_user - A (1)
+    M 95:4 Repository.insert_appointment - A (1)
+    M 159:4 Repository.add_feedback - A (1)
+noshow/ai/mock_adapter.py
+    C 15:0 MockPredictor - A (4)
+    M 34:4 MockPredictor.predict - A (4)
+    M 18:4 MockPredictor.__init__ - A (1)
+noshow/ai/interface.py
+    C 40:0 PredictionResult - B (7)
+    M 48:4 PredictionResult.from_raw - B (6)
+    C 15:0 PredictionRequest - A (3)
+    M 35:4 PredictionRequest.field_names - A (2)
+    C 87:0 NoShowPredictor - A (2)
+    M 31:4 PredictionRequest.as_features - A (1)
+    C 65:0 PredictorError - A (1)
+    C 71:0 PredictorUnavailableError - A (1)
+    C 75:0 PredictorTimeoutError - A (1)
+    C 79:0 MalformedPredictionError - A (1)
+    C 83:0 PredictorAuthError - A (1)
+    M 93:4 NoShowPredictor.predict - A (1)
+noshow/ai/lightgbm_adapter.py
+    C 19:0 LightGBMPredictor - A (2)
+    M 22:4 LightGBMPredictor.__init__ - A (2)
+    M 31:4 LightGBMPredictor.predict_raw - A (1)
+    M 36:4 LightGBMPredictor.predict - A (1)
+noshow/ai/factory.py
+    F 9:0 build_predictor - A (4)
+noshow/ai/remote_adapter.py
+    M 33:4 RemotePredictor.predict - B (7)
+    C 25:0 RemotePredictor - A (5)
+    M 28:4 RemotePredictor.__init__ - A (1)
+noshow/ai/features.py
+    F 65:0 add_history - A (3)
+    F 46:0 load_raw - A (1)
+    F 54:0 clean - A (1)
+    F 95:0 build_features - A (1)
+    F 106:0 prepare - A (1)
+    F 112:0 time_split - A (1)
+noshow/rules/validation.py
+    F 42:0 _as_int - A (5)
+    F 67:0 _parse_time - A (5)
+    F 79:0 _parse_complaint - A (5)
+    F 93:0 validate_booking - A (5)
+    F 55:0 _parse_date - A (4)
+    C 20:0 ValidationError - A (2)
+    F 37:0 sanitize_text - A (1)
+    M 21:4 ValidationError.__init__ - A (1)
+    C 27:0 BookingRequest - A (1)
+noshow/rules/business_rules.py
+    F 37:0 risk_tier - A (3)
+    F 27:0 find_red_flag - A (2)
+    F 32:0 can_overbook - A (1)
+noshow/rules/traditional.py
+    F 14:0 risk_points - A (5)
+    F 32:0 traditional_tier - A (2)
+    F 27:0 traditional_score - A (1)
+noshow/services/decision_policy.py
+    M 37:4 DecisionPolicy.from_ai - B (6)
+    C 31:0 DecisionPolicy - A (4)
+    M 57:4 DecisionPolicy.from_rules - A (3)
+    C 20:0 Decision - A (1)
+    M 32:4 DecisionPolicy.__init__ - A (1)
+noshow/services/privacy.py
+    F 12:0 scrub_payload - A (5)
+    F 19:0 text_fingerprint - A (1)
+noshow/services/circuit_breaker.py
+    M 31:4 CircuitBreaker._state_unlocked - A (3)
+    M 46:4 CircuitBreaker.record_failure - A (3)
+    C 10:0 CircuitBreaker - A (2)
+    M 13:4 CircuitBreaker.__init__ - A (1)
+    M 27:4 CircuitBreaker.state - A (1)
+    M 38:4 CircuitBreaker.allow_request - A (1)
+    M 41:4 CircuitBreaker.record_success - A (1)
+noshow/services/booking_service.py
+    M 72:4 AppointmentService.book - B (8)
+    M 183:4 AppointmentService._predict - B (7)
+    C 50:0 AppointmentService - A (5)
+    M 148:4 AppointmentService._slot_refusal - A (5)
+    M 158:4 AppointmentService._build_features - A (4)
+    M 206:4 AppointmentService._record - A (4)
+    M 140:4 AppointmentService._check_references - A (3)
+    M 51:4 AppointmentService.__init__ - A (2)
+    C 36:0 BookingOutcome - A (1)
+noshow/services/review_service.py
+    C 17:0 ReviewService - A (3)
+    M 22:4 ReviewService._require_reviewer - A (3)
+    M 45:4 ReviewService.correct - A (3)
+    M 28:4 ReviewService._pending - A (2)
+    M 34:4 ReviewService.queue - A (2)
+    M 73:4 ReviewService.regenerate - A (2)
+    C 13:0 PermissionDeniedError - A (1)
+    M 18:4 ReviewService.__init__ - A (1)
+    M 38:4 ReviewService.accept - A (1)
+    M 64:4 ReviewService.reject - A (1)
+config/settings.py
+    F 16:0 load_dotenv - B (6)
+    C 33:0 Settings - A (4)
+    M 48:4 Settings.__repr__ - A (4)
+    M 54:4 Settings.from_env - A (2)
+    F 28:0 _flag - A (1)
+scripts/evaluate.py
+    F 280:0 main - B (9)
+    F 160:0 error_cases - B (6)
+    F 214:0 plots - B (6)
+    F 43:0 rules_scores - A (5)
+    F 104:0 group_table - A (4)
+    F 126:0 latency - A (4)
+    F 65:0 bootstrap_auc - A (3)
+    F 53:0 metric_block - A (1)
+    F 84:0 groups - A (1)
+scripts/download_data.py
+    F 30:0 main - A (3)
+    F 26:0 sha256 - A (1)
+scripts/coupling.py
+    F 25:0 main - B (9)
+    F 15:0 imported_modules - A (5)
+    F 11:0 module_name - A (1)
+scripts/train.py
+    F 57:0 main - A (4)
+    F 36:0 train - A (2)
+scripts/serve_model.py
+    F 51:0 main - A (2)
+    F 18:0 make_handler - A (1)
+    F 44:0 serve - A (1)
+scripts/seed_demo_db.py
+    F 20:0 seed - A (4)
+    F 59:0 main - A (1)
+
+129 blocks (classes, functions, methods) analyzed.
+Average complexity: A (2.6744186046511627)
+
+### radon mi (maintainability index)
+noshow/__init__.py - A (100.00)
+noshow/cli.py - A (57.56)
+noshow/logging_setup.py - A (59.15)
+noshow/data/__init__.py - A (100.00)
+noshow/data/repository.py - A (54.10)
+noshow/ai/__init__.py - A (100.00)
+noshow/ai/mock_adapter.py - A (56.48)
+noshow/ai/interface.py - A (61.67)
+noshow/ai/lightgbm_adapter.py - A (57.76)
+noshow/ai/factory.py - A (62.91)
+noshow/ai/remote_adapter.py - A (72.21)
+noshow/ai/features.py - A (64.97)
+noshow/rules/__init__.py - A (100.00)
+noshow/rules/validation.py - A (38.10)
+noshow/rules/business_rules.py - A (77.80)
+noshow/rules/traditional.py - A (80.11)
+noshow/services/decision_policy.py - A (59.03)
+noshow/services/__init__.py - A (100.00)
+noshow/services/privacy.py - A (66.12)
+noshow/services/circuit_breaker.py - A (58.84)
+noshow/services/booking_service.py - A (43.08)
+noshow/services/review_service.py - A (46.46)
+config/__init__.py - A (100.00)
+config/settings.py - A (62.93)
+
+### radon raw totals
+        (C % S): 2%
+        (C + M % L): 6%
+** Total **
+    LOC: 1460
+    LLOC: 909
+    SLOC: 1152
+    Comments: 18
+    Single comments: 38
+    Multi: 38
+    Blank: 232
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 2%
+        (C + M % L): 4%
+
+### before refactor: booking_service.book
+docs/booking_service_before_refactor.py
+    M 52:4 AppointmentService.book - D (26)
+    C 40:0 AppointmentService - C (15)
+    M 41:4 AppointmentService.__init__ - A (2)
+    C 26:0 BookingOutcome - A (1)
+docs/booking_service_before_refactor.py - A (40.40)
+
+### coupling (fan-in / fan-out)
+module                                   fan-in fan-out  instability
+config.settings                               3       0  0.00
+noshow.ai.factory                             1       5  0.83
+noshow.ai.features                            0       0  0.00
+noshow.ai.interface                          10       0  0.00
+noshow.ai.lightgbm_adapter                    1       1  0.50
+noshow.ai.mock_adapter                        1       1  0.50
+noshow.ai.remote_adapter                      1       1  0.50
+noshow.cli                                    0       7  1.00
+noshow.data.repository                        3       0  0.00
+noshow.logging_setup                          3       0  0.00
+noshow.rules.business_rules                   2       0  0.00
+noshow.rules.traditional                      1       1  0.50
+noshow.rules.validation                       1       0  0.00
+noshow.services.booking_service               1       9  0.90
+noshow.services.circuit_breaker               1       0  0.00
+noshow.services.decision_policy               1       3  0.75
+noshow.services.privacy                       1       1  0.50
+noshow.services.review_service                1       3  0.75

@@ -97,7 +97,7 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     df["lead_days"] = (
         df["appointment_day"].dt.normalize() - df["scheduled_day"].dt.normalize()
     ).dt.days
-    df["weekday"] = df["appointment_day"].dt.weekday
+    df["weekday"] = df["appointment_day"].dt.day_of_week
     df["is_female"] = (df["gender"] == "F").astype(int)
     df["handicap"] = (df["handicap"] > 0).astype(int)
     return df

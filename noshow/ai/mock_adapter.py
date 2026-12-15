@@ -1,4 +1,5 @@
 """Provider used by tests and failure injection. Behaviour is fully scripted."""
+
 from __future__ import annotations
 
 import time
@@ -37,8 +38,12 @@ class MockPredictor(NoShowPredictor):
             time.sleep(self.delay_s)
         if self.error is not None:
             raise self.error
-        raw = self.raw if self.raw is not None else {
-            "probability": self.probability,
-            "model_version": self.model_version,
-        }
+        raw = (
+            self.raw
+            if self.raw is not None
+            else {
+                "probability": self.probability,
+                "model_version": self.model_version,
+            }
+        )
         return PredictionResult.from_raw(raw, self.provider_name, self.delay_s * 1000)

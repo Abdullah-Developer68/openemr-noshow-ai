@@ -1,7 +1,8 @@
 """Train the LightGBM no-show model and save it with its metadata.
 
-    python -m scripts.train --seed 42
+python -m scripts.train --seed 42
 """
+
 from __future__ import annotations
 
 import argparse

@@ -3,6 +3,7 @@
 Every value comes from environment variables (optionally loaded from a local,
 git-ignored .env file). Nothing secret is hard-coded in the source tree.
 """
+
 from __future__ import annotations
 
 import os

@@ -1,4 +1,5 @@
 """Three-state circuit breaker (Fowler, 2014) protecting the booking flow."""
+
 from __future__ import annotations
 
 import threading

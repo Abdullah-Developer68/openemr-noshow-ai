@@ -3,6 +3,7 @@
 Business modules depend only on this file. A new provider (another model,
 a remote service, a mock) implements NoShowPredictor; nothing else changes.
 """
+
 from __future__ import annotations
 
 import math
@@ -38,25 +39,25 @@ class PredictionRequest:
 @dataclass(frozen=True)
 class PredictionResult:
     probability: float  # P(no-show)
-    confidence: float   # max(p, 1 - p)
+    confidence: float  # max(p, 1 - p)
     model_version: str
     latency_ms: float
     provider: str
 
     @classmethod
     def from_raw(cls, raw: object, provider: str, latency_ms: float) -> PredictionResult:
-        """Build a result from an untrusted provider response or raise MalformedPrediction."""
+        """Build a result from an untrusted provider response or raise MalformedPredictionError."""
         if not isinstance(raw, dict):
-            raise MalformedPrediction(f"expected an object, got {type(raw).__name__}")
+            raise MalformedPredictionError(f"expected an object, got {type(raw).__name__}")
         try:
             probability = float(raw["probability"])
             version = str(raw["model_version"])
         except (KeyError, TypeError, ValueError) as exc:
-            raise MalformedPrediction(f"missing or invalid field: {exc}") from exc
+            raise MalformedPredictionError(f"missing or invalid field: {exc}") from exc
         if not math.isfinite(probability) or not 0.0 <= probability <= 1.0:
-            raise MalformedPrediction(f"probability out of range: {probability!r}")
+            raise MalformedPredictionError(f"probability out of range: {probability!r}")
         if not version.strip():
-            raise MalformedPrediction("empty model_version")
+            raise MalformedPredictionError("empty model_version")
         confidence = max(probability, 1.0 - probability)
         return cls(probability, confidence, version, latency_ms, provider)
 
@@ -67,15 +68,15 @@ class PredictorError(Exception):
     reason = "AI_ERROR"
 
 
-class PredictorUnavailable(PredictorError):
+class PredictorUnavailableError(PredictorError):
     reason = "AI_UNAVAILABLE"
 
 
-class PredictorTimeout(PredictorError):
+class PredictorTimeoutError(PredictorError):
     reason = "AI_TIMEOUT"
 
 
-class MalformedPrediction(PredictorError):
+class MalformedPredictionError(PredictorError):
     reason = "AI_MALFORMED_OUTPUT"
 
 

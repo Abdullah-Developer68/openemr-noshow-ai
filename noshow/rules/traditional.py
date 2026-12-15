@@ -3,6 +3,7 @@
 It encodes what front-desk staff do by hand today: call patients who missed
 an earlier appointment or who booked far in advance.
 """
+
 from __future__ import annotations
 
 from noshow.ai.interface import PredictionRequest

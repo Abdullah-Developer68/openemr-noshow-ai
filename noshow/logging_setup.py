@@ -1,4 +1,5 @@
 """Structured JSON-lines event log for every AI decision."""
+
 from __future__ import annotations
 
 import json

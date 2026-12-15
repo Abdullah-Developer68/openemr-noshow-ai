@@ -1,4 +1,5 @@
 """Data access for the simulated OpenEMR database (SQLite)."""
+
 from __future__ import annotations
 
 import sqlite3
@@ -24,49 +25,57 @@ class Repository:
         self._lock = threading.RLock()
 
     # ---------- reads ----------
+    def _one(self, sql: str, params: tuple = ()) -> sqlite3.Row | None:
+        with self._lock:
+            return self.conn.execute(sql, params).fetchone()
+
+    def _all(self, sql: str, params: tuple = ()) -> list[sqlite3.Row]:
+        with self._lock:
+            return self.conn.execute(sql, params).fetchall()
+
     def patient(self, pid: int) -> sqlite3.Row | None:
-        return self.conn.execute("SELECT * FROM patient_data WHERE pid = ?", (pid,)).fetchone()
+        return self._one("SELECT * FROM patient_data WHERE pid = ?", (pid,))
 
     def user(self, user_id: int) -> sqlite3.Row | None:
-        return self.conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+        return self._one("SELECT * FROM users WHERE id = ?", (user_id,))
 
     def slot_taken(self, provider_id: int, day: date, start: str) -> bool:
-        row = self.conn.execute(
+        row = self._one(
             "SELECT COUNT(*) FROM openemr_postcalendar_events WHERE pc_aid = ? "
             "AND pc_eventDate = ? AND pc_startTime = ? AND pc_apptstatus != 'Cancelled'",
             (provider_id, day.isoformat(), start),
-        ).fetchone()
+        )
         return row[0] > 0
 
     def overbooks_in_session(self, provider_id: int, day: date) -> int:
-        row = self.conn.execute(
+        row = self._one(
             "SELECT COUNT(*) FROM openemr_postcalendar_events WHERE pc_aid = ? "
             "AND pc_eventDate = ? AND is_overbook_slot = 1",
             (provider_id, day.isoformat()),
-        ).fetchone()
+        )
         return row[0]
 
     def attendance_history(self, pid: int, before: date) -> tuple[int, int]:
         """(appointments with a known outcome before `before`, of which no-shows)."""
-        row = self.conn.execute(
+        row = self._one(
             "SELECT COUNT(*), COALESCE(SUM(f.actual_outcome = 'No-Show'), 0) "
             "FROM openemr_postcalendar_events e JOIN ai_patient_feedback f USING (pc_eid) "
             "WHERE e.pc_pid = ? AND e.pc_eventDate < ? AND f.actual_outcome != 'Cancelled'",
             (pid, before.isoformat()),
-        ).fetchone()
+        )
         return int(row[0]), int(row[1])
 
     def prediction(self, prediction_id: int) -> sqlite3.Row | None:
-        return self.conn.execute(
+        return self._one(
             "SELECT * FROM ai_appointment_predictions WHERE prediction_id = ?", (prediction_id,)
-        ).fetchone()
+        )
 
     def pending_reviews(self) -> list[sqlite3.Row]:
-        return self.conn.execute(
+        return self._all(
             "SELECT p.*, e.pc_pid, e.pc_eventDate, e.pc_startTime "
             "FROM ai_appointment_predictions p JOIN openemr_postcalendar_events e USING (pc_eid) "
             "WHERE p.status = 'PENDING_REVIEW' ORDER BY p.prediction_id"
-        ).fetchall()
+        )
 
     # ---------- writes ----------
     def add_patient(self, **cols: object) -> None:
@@ -84,16 +93,32 @@ class Repository:
             )
 
     def insert_appointment(
-        self, pid: int, provider_id: int, day: date, start: str, title: str,
-        sms_reminder: bool, overbook: bool = False, status: str = "Scheduled",
+        self,
+        pid: int,
+        provider_id: int,
+        day: date,
+        start: str,
+        title: str,
+        sms_reminder: bool,
+        overbook: bool = False,
+        status: str = "Scheduled",
     ) -> int:
         with self._lock, self.conn:
             cur = self.conn.execute(
                 "INSERT INTO openemr_postcalendar_events (pc_pid, pc_aid, pc_eventDate, "
                 "pc_startTime, pc_title, pc_apptstatus, pc_time, sms_reminder, is_overbook_slot) "
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (pid, provider_id, day.isoformat(), start, title, status, _now(),
-                 int(sms_reminder), int(overbook)),
+                (
+                    pid,
+                    provider_id,
+                    day.isoformat(),
+                    start,
+                    title,
+                    status,
+                    _now(),
+                    int(sms_reminder),
+                    int(overbook),
+                ),
             )
             return int(cur.lastrowid)
 
@@ -117,8 +142,12 @@ class Repository:
             )
 
     def add_audit(self, prediction_id: int, action: str, **cols: object) -> int:
-        cols = {"prediction_id": prediction_id, "review_action": action,
-                "execution_timestamp": _now(), **cols}
+        cols = {
+            "prediction_id": prediction_id,
+            "review_action": action,
+            "execution_timestamp": _now(),
+            **cols,
+        }
         names = ", ".join(cols)
         marks = ", ".join("?" for _ in cols)
         with self._lock, self.conn:
@@ -135,4 +164,4 @@ class Repository:
             )
 
     def table_snapshot(self, table: str) -> list[tuple]:
-        return [tuple(r) for r in self.conn.execute(f"SELECT * FROM {table} ORDER BY 1")]
+        return [tuple(r) for r in self._all(f"SELECT * FROM {table} ORDER BY 1")]

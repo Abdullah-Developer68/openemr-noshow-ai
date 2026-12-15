@@ -1,4 +1,5 @@
 """Privacy helpers: allow-list for model payloads and masking for logs."""
+
 from __future__ import annotations
 
 import hashlib

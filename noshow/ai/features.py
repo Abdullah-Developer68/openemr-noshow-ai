@@ -4,6 +4,7 @@ Only de-identified attributes are used. Neighbourhood (a geographic unit
 smaller than a state, i.e. a HIPAA Safe Harbor identifier) is deliberately
 excluded.
 """
+
 from __future__ import annotations
 
 import numpy as np

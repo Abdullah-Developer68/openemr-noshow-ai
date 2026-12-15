@@ -1,0 +1,15 @@
+$ ruff check . --output-format concise
+noshow/ai/interface.py:70:7: N818 Exception name `PredictorUnavailable` should be named with an Error suffix
+noshow/ai/interface.py:74:7: N818 Exception name `PredictorTimeout` should be named with an Error suffix
+noshow/ai/interface.py:78:7: N818 Exception name `MalformedPrediction` should be named with an Error suffix
+noshow/ai/remote_adapter.py:47:17: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+noshow/services/review_service.py:12:7: N818 Exception name `PermissionDenied` should be named with an Error suffix
+scripts/download_data.py:20:101: E501 Line too long (103 > 100)
+tests/conftest.py:85:101: E501 Line too long (115 > 100)
+tests/integration/test_workflow.py:43:101: E501 Line too long (113 > 100)
+Found 8 errors.
+
+$ ruff format --check .
+   |
+
+30 files would be reformatted, 14 files already formatted

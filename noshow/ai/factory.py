@@ -1,4 +1,5 @@
 """Selects the provider from configuration. The only place that names concrete adapters."""
+
 from __future__ import annotations
 
 from config.settings import Settings

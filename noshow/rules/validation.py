@@ -1,4 +1,5 @@
 """Layer 1: input validation, run before any rule or model is touched."""
+
 from __future__ import annotations
 
 import re

@@ -1,4 +1,5 @@
 """Provider A: the trained LightGBM model, loaded in-process."""
+
 from __future__ import annotations
 
 import time
@@ -11,7 +12,7 @@ from noshow.ai.interface import (
     NoShowPredictor,
     PredictionRequest,
     PredictionResult,
-    PredictorUnavailable,
+    PredictorUnavailableError,
 )
 
 
@@ -21,7 +22,7 @@ class LightGBMPredictor(NoShowPredictor):
     def __init__(self, model_path: str) -> None:
         path = Path(model_path)
         if not path.exists():
-            raise PredictorUnavailable(f"model file not found: {path.name}")
+            raise PredictorUnavailableError(f"model file not found: {path.name}")
         bundle = joblib.load(path)
         self._model = bundle["model"]
         self._features: list[str] = bundle["features"]

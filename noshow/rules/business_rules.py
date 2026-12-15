@@ -1,4 +1,5 @@
 """Deterministic business rules. The AI can never override these."""
+
 from __future__ import annotations
 
 import re

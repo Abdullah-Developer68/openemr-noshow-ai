@@ -1,0 +1,3 @@
+$ pytest -m slow -s tests/nonfunctional/test_nonfunctional.py::test_tc31_response_time_target
+TC-31 booking latency over 1000 requests: median=0.98 ms p95=1.14 ms max=8.61 ms
+1 passed in 1.77s

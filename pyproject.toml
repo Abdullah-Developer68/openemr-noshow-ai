@@ -23,4 +23,7 @@ select = ["E", "F", "W", "I", "N", "B", "UP", "SIM", "C90"]
 max-complexity = 10
 
 [tool.coverage.run]
+# pytest-cov 7 no longer measures subprocesses by itself; the CLI system tests
+# (TC-15, TC-35..37) start `python -m noshow.cli` in a subprocess.
+patch = ["subprocess"]
 source = ["noshow", "config"]

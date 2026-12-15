@@ -1,3 +1,4 @@
+$ pytest -m "" -v --cov=noshow --cov=config --cov-report=term-missing
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- ../../.venv/bin/python
 hypothesis profile 'default'
@@ -85,7 +86,7 @@ _______________ coverage: platform linux, python 3.12.3-final-0 ________________
 Name                                 Stmts   Miss  Cover   Missing
 ------------------------------------------------------------------
 config/__init__.py                       0      0   100%
-config/settings.py                      42     14    67%   18-25, 29, 55-59
+config/settings.py                      42      1    98%   19
 noshow/__init__.py                       0      0   100%
 noshow/ai/__init__.py                    0      0   100%
 noshow/ai/factory.py                    14      1    93%   24
@@ -94,7 +95,7 @@ noshow/ai/interface.py                  59      1    98%   60
 noshow/ai/lightgbm_adapter.py           25      0   100%
 noshow/ai/mock_adapter.py               22      1    95%   40
 noshow/ai/remote_adapter.py             35      4    89%   51, 56, 61-62
-noshow/cli.py                           79     79     0%   9-107
+noshow/cli.py                           79      5    94%   43, 90, 100-102
 noshow/data/__init__.py                  0      0   100%
 noshow/data/repository.py               75      0   100%
 noshow/logging_setup.py                 25      1    96%   24
@@ -107,7 +108,7 @@ noshow/services/booking_service.py     117      9    92%   84-90, 100-101, 143, 
 noshow/services/circuit_breaker.py      37      0   100%
 noshow/services/decision_policy.py      38      0   100%
 noshow/services/privacy.py              10      0   100%
-noshow/services/review_service.py       58     11    81%   31, 48, 50, 65-71, 84-91
+noshow/services/review_service.py       58      6    90%   31, 48, 50, 84-91
 ------------------------------------------------------------------
-TOTAL                                  795    128    84%
-============================= 71 passed in 24.37s ==============================
+TOTAL                                  795     36    95%
+============================= 71 passed in 25.83s ==============================

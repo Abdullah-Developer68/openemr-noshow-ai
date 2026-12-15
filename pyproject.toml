@@ -1,0 +1,25 @@
+[project]
+name = "openemr-noshow-ai"
+version = "0.3.0"
+description = "Prototype of the AI no-show risk component for OpenEMR appointment booking (CSE325 Assignment 3)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+markers = [
+    "slow: long-running evaluation or load tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "UP", "SIM", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.coverage.run]
+source = ["noshow", "config"]

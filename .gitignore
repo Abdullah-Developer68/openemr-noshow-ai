@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local configuration
+.env
+
+# Data and generated artefacts (re-created by the scripts)
+data/raw/*.csv
+data/*.sqlite3
+models/*.joblib
+logs/*.jsonl

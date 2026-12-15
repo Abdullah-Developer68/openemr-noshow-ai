@@ -1,0 +1,50 @@
+...............F....................FF.............................      [100%]
+=================================== FAILURES ===================================
+________ test_tc23_output_with_impossible_value_is_blocked_and_flagged _________
+tests/failure/test_failure_injection.py:65: in test_tc23_output_with_impossible_value_is_blocked_and_flagged
+    assert outcome.review_status == "PENDING_REVIEW"        # flagged for a human
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert 'ACCEPTED' == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + ACCEPTED
+________________________ test_tc32_concurrent_requests _________________________
+tests/nonfunctional/test_nonfunctional.py:43: in test_tc32_concurrent_requests
+    outcomes = list(pool.map(lambda i: service.book(
+/usr/lib/python3.12/concurrent/futures/_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/concurrent/futures/_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/concurrent/futures/_base.py:449: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/usr/lib/python3.12/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/nonfunctional/test_nonfunctional.py:43: in <lambda>
+    outcomes = list(pool.map(lambda i: service.book(
+noshow/services/booking_service.py:60: in book
+    patient = self.repo.patient(req.patient_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+noshow/data/repository.py:28: in patient
+    return self.conn.execute("SELECT * FROM patient_data WHERE pid = ?", (pid,)).fetchone()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   sqlite3.InterfaceError: bad parameter or other API misuse
+______________________ test_tc33_no_secrets_in_repository ______________________
+tests/nonfunctional/test_nonfunctional.py:58: in test_tc33_no_secrets_in_repository
+    assert '"results": {}' in scan.stdout.replace("\n", "").replace("  ", "")
+E   assert '"results": {}' in '{"version": "1.5.0","plugins_used": [{"name": "ArtifactoryDetector"},{"name": "AWSKeyDetector"},{"name": "AzureStorag...e4612746dbd9ce09d6534d39d385f81e388","is_verified": false,"line_number": 19}]},"generated_at": "2026-12-15T14:07:41Z"}'
+E    +  where '{"version": "1.5.0","plugins_used": [{"name": "ArtifactoryDetector"},{"name": "AWSKeyDetector"},{"name": "AzureStorag...e4612746dbd9ce09d6534d39d385f81e388","is_verified": false,"line_number": 19}]},"generated_at": "2026-12-15T14:07:41Z"}' = <built-in method replace of str object at 0x112a3930>('  ', '')
+E    +    where <built-in method replace of str object at 0x112a3930> = '{  "version": "1.5.0",  "plugins_used": [    {      "name": "ArtifactoryDetector"    },    {      "name": "AWSKeyDete...1e388",        "is_verified": false,        "line_number": 19      }    ]  },  "generated_at": "2026-12-15T14:07:41Z"}'.replace
+E    +      where '{  "version": "1.5.0",  "plugins_used": [    {      "name": "ArtifactoryDetector"    },    {      "name": "AWSKeyDete...1e388",        "is_verified": false,        "line_number": 19      }    ]  },  "generated_at": "2026-12-15T14:07:41Z"}' = <built-in method replace of str object at 0x113417e0>('\n', '')
+E    +        where <built-in method replace of str object at 0x113417e0> = '{\n  "version": "1.5.0",\n  "plugins_used": [\n    {\n      "name": "ArtifactoryDetector"\n    },\n    {\n      "name... "is_verified": false,\n        "line_number": 19\n      }\n    ]\n  },\n  "generated_at": "2026-12-15T14:07:41Z"\n}\n'.replace
+E    +          where '{\n  "version": "1.5.0",\n  "plugins_used": [\n    {\n      "name": "ArtifactoryDetector"\n    },\n    {\n      "name... "is_verified": false,\n        "line_number": 19\n      }\n    ]\n  },\n  "generated_at": "2026-12-15T14:07:41Z"\n}\n' = CompletedProcess(args=['../../.venv/bin/python', '-m',...d": false,\n        "line_number": 19\n      }\n    ]\n  },\n  "generated_at": "2026-12-15T14:07:41Z"\n}\n', stderr='').stdout
+=========================== short test summary info ============================
+FAILED tests/failure/test_failure_injection.py::test_tc23_output_with_impossible_value_is_blocked_and_flagged
+FAILED tests/nonfunctional/test_nonfunctional.py::test_tc32_concurrent_requests
+FAILED tests/nonfunctional/test_nonfunctional.py::test_tc33_no_secrets_in_repository
+3 failed, 64 passed in 13.97s

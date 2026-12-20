@@ -1,0 +1,143 @@
+{
+  "rows": 26450,
+  "period": "2016-06-01 to 2016-06-08 (A3 test split)",
+  "thresholds": {
+    "0-12": 0.35,
+    "13-35": 0.35,
+    "36-64": 0.3,
+    "65+": 0.24
+  },
+  "high_tier_count_v1_and_v2": 12,
+  "overall": {
+    "V0": {
+      "n": 26450,
+      "no_shows": 4882,
+      "flag_rate": 0.4659,
+      "recall": 0.6704,
+      "precision": 0.2656,
+      "pass_rate": 0.5971
+    },
+    "V1": {
+      "n": 26450,
+      "no_shows": 4882,
+      "flag_rate": 0.1606,
+      "recall": 0.3124,
+      "precision": 0.3591,
+      "pass_rate": 0.7702
+    },
+    "V2": {
+      "n": 26450,
+      "no_shows": 4882,
+      "flag_rate": 0.2154,
+      "recall": 0.3875,
+      "precision": 0.332,
+      "pass_rate": 0.7431
+    }
+  },
+  "by_age_band": {
+    "0-12": {
+      "V0": {
+        "n": 5021,
+        "no_shows": 931,
+        "flag_rate": 0.4005,
+        "recall": 0.5983,
+        "precision": 0.277,
+        "pass_rate": 0.6359
+      },
+      "V1": {
+        "n": 5021,
+        "no_shows": 931,
+        "flag_rate": 0.2157,
+        "recall": 0.3824,
+        "precision": 0.3287,
+        "pass_rate": 0.7407
+      },
+      "V2": {
+        "n": 5021,
+        "no_shows": 931,
+        "flag_rate": 0.2157,
+        "recall": 0.3824,
+        "precision": 0.3287,
+        "pass_rate": 0.7407
+      }
+    },
+    "13-35": {
+      "V0": {
+        "n": 7358,
+        "no_shows": 1680,
+        "flag_rate": 0.6229,
+        "recall": 0.8714,
+        "precision": 0.3194,
+        "pass_rate": 0.5468
+      },
+      "V1": {
+        "n": 7358,
+        "no_shows": 1680,
+        "flag_rate": 0.3297,
+        "recall": 0.5411,
+        "precision": 0.3747,
+        "pass_rate": 0.689
+      },
+      "V2": {
+        "n": 7358,
+        "no_shows": 1680,
+        "flag_rate": 0.3297,
+        "recall": 0.5411,
+        "precision": 0.3747,
+        "pass_rate": 0.689
+      }
+    },
+    "36-64": {
+      "V0": {
+        "n": 10446,
+        "no_shows": 1742,
+        "flag_rate": 0.4155,
+        "recall": 0.5695,
+        "precision": 0.2286,
+        "pass_rate": 0.6077
+      },
+      "V1": {
+        "n": 10446,
+        "no_shows": 1742,
+        "flag_rate": 0.0705,
+        "recall": 0.1487,
+        "precision": 0.3519,
+        "pass_rate": 0.8124
+      },
+      "V2": {
+        "n": 10446,
+        "no_shows": 1742,
+        "flag_rate": 0.166,
+        "recall": 0.2997,
+        "precision": 0.301,
+        "pass_rate": 0.7672
+      }
+    },
+    "65+": {
+      "V0": {
+        "n": 3625,
+        "no_shows": 529,
+        "flag_rate": 0.3829,
+        "recall": 0.4915,
+        "precision": 0.1873,
+        "pass_rate": 0.6146
+      },
+      "V1": {
+        "n": 3625,
+        "no_shows": 529,
+        "flag_rate": 0.0006,
+        "recall": 0.0019,
+        "precision": 0.5,
+        "pass_rate": 0.8541
+      },
+      "V2": {
+        "n": 3625,
+        "no_shows": 529,
+        "flag_rate": 0.1255,
+        "recall": 0.1985,
+        "precision": 0.2308,
+        "pass_rate": 0.7865
+      }
+    }
+  }
+}

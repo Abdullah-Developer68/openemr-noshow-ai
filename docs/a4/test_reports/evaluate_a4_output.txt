@@ -1,0 +1,9 @@
+$ python -m scripts.evaluate_a4
+wrote 210 rows to /home/abdullah/Desktop/TODO/TRA/Assignment-03/openemr-noshow-ai/results/a4/results.csv
+V0 run 1: 15/30 passed
+V1 run 1: 16/30 passed
+V1 run 2: 16/30 passed
+V1 run 3: 16/30 passed
+V2 run 1: 18/30 passed
+V2 run 2: 18/30 passed
+V2 run 3: 18/30 passed

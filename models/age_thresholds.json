@@ -1,0 +1,96 @@
+{
+  "purpose": "Per-age-band review_low (LOW/MEDIUM boundary), risk register R-06",
+  "rule": "review_low = min(global_review_low, highest 2-decimal threshold whose recall in the band is >= recall_floor); review_high is unchanged",
+  "model_version": "lgbm-noshow-1.0",
+  "model_trained_at": "2026-12-15T14:02:12+00:00",
+  "split": "validation",
+  "split_dates": {
+    "from": "2016-05-20",
+    "to": "2016-05-31"
+  },
+  "split_rows": 20539,
+  "recall_floor": 0.35,
+  "global_review_low": 0.35,
+  "review_high": 0.65,
+  "bands": {
+    "0-12": [
+      0,
+      12
+    ],
+    "13-35": [
+      13,
+      35
+    ],
+    "36-64": [
+      36,
+      64
+    ],
+    "65+": [
+      65,
+      null
+    ]
+  },
+  "thresholds": {
+    "0-12": 0.35,
+    "13-35": 0.35,
+    "36-64": 0.3,
+    "65+": 0.24
+  },
+  "validation_metrics": {
+    "0-12": {
+      "n": 3750,
+      "no_shows": 716,
+      "highest_threshold_meeting_floor": 0.38,
+      "review_low": 0.35,
+      "recall": 0.5405,
+      "flag_rate": 0.2875,
+      "recall_floor_met": true,
+      "recall_at_global_review_low": 0.5405,
+      "flag_rate_at_global_review_low": 0.2875
+    },
+    "13-35": {
+      "n": 6037,
+      "no_shows": 1520,
+      "highest_threshold_meeting_floor": 0.39,
+      "review_low": 0.35,
+      "recall": 0.6059,
+      "flag_rate": 0.3879,
+      "recall_floor_met": true,
+      "recall_at_global_review_low": 0.6059,
+      "flag_rate_at_global_review_low": 0.3879
+    },
+    "36-64": {
+      "n": 8108,
+      "no_shows": 1461,
+      "highest_threshold_meeting_floor": 0.3,
+      "review_low": 0.3,
+      "recall": 0.3908,
+      "flag_rate": 0.2126,
+      "recall_floor_met": true,
+      "recall_at_global_review_low": 0.2115,
+      "flag_rate_at_global_review_low": 0.1041
+    },
+    "65+": {
+      "n": 2644,
+      "no_shows": 427,
+      "highest_threshold_meeting_floor": 0.24,
+      "review_low": 0.24,
+      "recall": 0.3607,
+      "flag_rate": 0.1902,
+      "recall_floor_met": true,
+      "recall_at_global_review_low": 0.0,
+      "flag_rate_at_global_review_low": 0.0038
+    }
+  },
+  "validation_overall": {
+    "with_band_thresholds": {
+      "recall": 0.493,
+      "flag_rate": 0.2749
+    },
+    "with_global_review_low": {
+      "recall": 0.3921,
+      "flag_rate": 0.2081
+    }
+  },
+  "created_at": "2026-12-20T16:41:41+00:00"
+}

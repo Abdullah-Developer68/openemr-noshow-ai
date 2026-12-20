@@ -59,15 +59,17 @@ class AgeThresholds:
 def load_age_thresholds(path: str, review_high: float) -> AgeThresholds | None:
     """Load the optional threshold file.
 
-    Returns None when no path is configured or the file does not exist (feature off).
-    Raises AgeThresholdError when the file exists but is unreadable or invalid.
+    Returns None when no path is configured (feature off).
+    Raises AgeThresholdError when a configured file is missing, unreadable or invalid,
+    so the service logs why it is using the global threshold (A4 edit: the tool's
+    draft returned None for a missing file, which hid a wrong path silently).
     """
     if not path.strip():
         return None
     file = Path(path.strip())
     try:
         if not file.exists():
-            return None
+            raise AgeThresholdError(f"{file.name}: file not found")
         text = file.read_text(encoding="utf-8")
     except (OSError, ValueError) as exc:
         raise AgeThresholdError(f"{file.name}: cannot read file ({exc})") from exc

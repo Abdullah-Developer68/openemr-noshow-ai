@@ -31,11 +31,13 @@ COMMON = [
     (
         "common",
         "typical adult; lead <= 30 d; at most 1 earlier no-show",
-        lambda d: d.age.between(13, 64)
-        & (d.alcoholism == 0)
-        & (d.handicap == 0)
-        & (d.lead_days <= 30)
-        & (d.prior_no_shows <= 1),
+        lambda d: (
+            d.age.between(13, 64)
+            & (d.alcoholism == 0)
+            & (d.handicap == 0)
+            & (d.lead_days <= 30)
+            & (d.prior_no_shows <= 1)
+        ),
         7,
         8,
     ),

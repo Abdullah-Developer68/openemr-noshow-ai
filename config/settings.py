@@ -44,8 +44,8 @@ class Settings:
     log_path: str = "logs/ai_events.jsonl"
     remote_url: str = "http://127.0.0.1:8081/v1/predict"
     remote_api_key: str = ""
-    # Optional per-age-band review_low (scripts/calibrate_thresholds.py). Empty = off.
-    age_thresholds_path: str = ""
+    # Per-age-band review_low (scripts/calibrate_thresholds.py); V2 default. Empty = off.
+    age_thresholds_path: str = "models/age_thresholds.json"
 
     def __repr__(self) -> str:  # never print the API key
         shown = {k: v for k, v in self.__dict__.items() if k != "remote_api_key"}

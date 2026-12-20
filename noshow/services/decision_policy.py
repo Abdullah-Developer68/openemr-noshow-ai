@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from noshow.ai.interface import MalformedPredictionError, PredictionRequest, PredictionResult
 from noshow.rules import business_rules, traditional
+from noshow.services.age_thresholds import AgeThresholds
 
 RULES_VERSION = "rules-1.0"
 NOTICE_FALLBACK = "AI assistant unavailable - the standard method was used."
@@ -26,16 +27,40 @@ class Decision:
     notice: str = ""
     overbook_suggested: bool = False
     blocked_rule: str | None = None
+    age_band: str | None = None  # set only when a per-age-band review_low was used
+    review_low_used: float | None = None
 
 
 class DecisionPolicy:
-    def __init__(self, review_low: float, review_high: float, max_overbooks: int) -> None:
+    def __init__(
+        self,
+        review_low: float,
+        review_high: float,
+        max_overbooks: int,
+        age_thresholds: AgeThresholds | None = None,
+    ) -> None:
         self.review_low = review_low
         self.review_high = review_high
         self.max_overbooks = max_overbooks
+        self.age_thresholds = age_thresholds
 
-    def from_ai(self, result: PredictionResult, cold_start: bool, overbooks: int) -> Decision:
-        tier = business_rules.risk_tier(result.probability, self.review_low, self.review_high)
+    def review_low_for(self, age: int | None, model_version: str) -> tuple[float, str | None]:
+        """LOW/MEDIUM boundary for this patient and the age band that set it.
+
+        A band threshold can only lower the global review_low (R-06); review_high,
+        the HIGH/overbooking boundary, is the same for everyone.
+        """
+        match = self.age_thresholds.for_age(age, model_version) if self.age_thresholds else None
+        if match is None:
+            return self.review_low, None
+        band, band_low = match
+        return min(self.review_low, band_low), band
+
+    def from_ai(
+        self, result: PredictionResult, cold_start: bool, overbooks: int, age: int | None = None
+    ) -> Decision:
+        review_low, band = self.review_low_for(age, result.model_version)
+        tier = business_rules.risk_tier(result.probability, review_low, self.review_high)
         review = "PENDING_REVIEW" if tier == "MEDIUM" else "ACCEPTED"
         suggest, blocked = False, None
         if tier == "HIGH" and not cold_start:
@@ -52,6 +77,8 @@ class DecisionPolicy:
             NOTICE_COLD_START if cold_start else "",
             suggest,
             blocked,
+            band,
+            review_low if band else None,
         )
 
     def from_rules(self, features: PredictionRequest | None, reason: str) -> Decision:

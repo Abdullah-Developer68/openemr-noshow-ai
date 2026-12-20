@@ -27,6 +27,7 @@ from noshow.data.repository import Repository
 from noshow.logging_setup import EventLog
 from noshow.rules import business_rules
 from noshow.rules.validation import BookingRequest, ValidationError, validate_booking
+from noshow.services.age_thresholds import AgeThresholdError, AgeThresholds, load_age_thresholds
 from noshow.services.circuit_breaker import CircuitBreaker
 from noshow.services.decision_policy import Decision, DecisionPolicy
 from noshow.services.privacy import text_fingerprint
@@ -64,7 +65,10 @@ class AppointmentService:
             settings.breaker_failures, settings.breaker_reset_seconds
         )
         self.policy = DecisionPolicy(
-            settings.review_low, settings.review_high, settings.max_overbooks_per_session
+            settings.review_low,
+            settings.review_high,
+            settings.max_overbooks_per_session,
+            self._load_age_thresholds(),
         )
         self._pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix="ai")
 
@@ -112,7 +116,8 @@ class AppointmentService:
         features, cold_start = self._build_features(req, patient, today)
         result, reason = self._predict(features)
         if result is not None:
-            decision = self.policy.from_ai(result, cold_start, overbooks)
+            age = features.age if features else None
+            decision = self.policy.from_ai(result, cold_start, overbooks, age=age)
         else:
             decision = self.policy.from_rules(features, reason)
         if decision.blocked_rule:
@@ -137,6 +142,29 @@ class AppointmentService:
         )
 
     # ----------------------------------------------------------------- helpers
+    def _load_age_thresholds(self) -> AgeThresholds | None:
+        """Optional per-age-band review_low (R-06). A bad file never stops booking."""
+        try:
+            thresholds = load_age_thresholds(
+                self.settings.age_thresholds_path, self.settings.review_high
+            )
+        except AgeThresholdError as exc:
+            self.log.write(
+                "age_thresholds_rejected",
+                reason=str(exc),
+                action="using global review_low for all ages",
+                review_low=self.settings.review_low,
+            )
+            return None
+        if thresholds is not None:
+            self.log.write(
+                "age_thresholds_loaded",
+                source=thresholds.source,
+                model_version=thresholds.model_version,
+                thresholds=thresholds.review_low,
+            )
+        return thresholds
+
     def _check_references(self, req: BookingRequest):
         patient = self.repo.patient(req.patient_id)
         if patient is None:
@@ -229,6 +257,11 @@ class AppointmentService:
             fallback_reason=reason,
         )
         state = self.breaker.state
+        band_fields: dict[str, object] = (
+            {"age_band": decision.age_band, "review_low_used": decision.review_low_used}
+            if decision.age_band
+            else {}
+        )
         self.repo.add_audit(
             prediction_id, "AUTO_SCORED", latency_ms=latency, circuit_breaker_state=state
         )
@@ -247,5 +280,6 @@ class AppointmentService:
             fallback_reason=reason,
             breaker_state=state,
             complaint_hash=text_fingerprint(complaint),
+            **band_fields,
         )
         return prediction_id

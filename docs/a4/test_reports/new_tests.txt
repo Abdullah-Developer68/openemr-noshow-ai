@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/abdullah/Desktop/TODO/TRA/.venv/bin/python
+hypothesis profile 'default'
+rootdir: /home/abdullah/Desktop/TODO/TRA/Assignment-03/openemr-noshow-ai
+configfile: pyproject.toml
+plugins: cov-7.1.0, hypothesis-6.174.1
+collecting ... collected 48 items
+
+tests/a4/test_age_thresholds.py::test_tc40_shipped_threshold_file_is_valid_and_has_expected_values PASSED [  2%]
+tests/a4/test_age_thresholds.py::test_tc41_age_band_edges[0-0-12] PASSED [  4%]
+tests/a4/test_age_thresholds.py::test_tc41_age_band_edges[12-0-12] PASSED [  6%]
+tests/a4/test_age_thresholds.py::test_tc41_age_band_edges[13-13-35] PASSED [  8%]
+tests/a4/test_age_thresholds.py::test_tc41_age_band_edges[35-13-35] PASSED [ 10%]
+tests/a4/test_age_thresholds.py::test_tc41_age_band_edges[36-36-64] PASSED [ 12%]
+tests/a4/test_age_thresholds.py::test_tc41_age_band_edges[64-36-64] PASSED [ 14%]
+tests/a4/test_age_thresholds.py::test_tc41_age_band_edges[65-65+] PASSED [ 16%]
+tests/a4/test_age_thresholds.py::test_tc41_age_band_edges[120-65+] PASSED [ 18%]
+tests/a4/test_age_thresholds.py::test_tc41_age_band_edges[-1-None] PASSED [ 20%]
+tests/a4/test_age_thresholds.py::test_tc42_boundary_age_64_uses_36_64_band_and_age_65_uses_65_plus PASSED [ 22%]
+tests/a4/test_age_thresholds.py::test_tc43_probability_exactly_at_65_plus_threshold_is_medium PASSED [ 25%]
+tests/a4/test_age_thresholds.py::test_tc44_probability_just_below_65_plus_threshold_is_low PASSED [ 27%]
+tests/a4/test_age_thresholds.py::test_tc45_probability_at_36_64_threshold_for_age_64 PASSED [ 29%]
+tests/a4/test_age_thresholds.py::test_tc46_review_high_is_not_changed_by_age_band PASSED [ 31%]
+tests/a4/test_age_thresholds.py::test_tc47_band_threshold_is_never_higher_than_global_review_low PASSED [ 33%]
+tests/a4/test_age_thresholds.py::test_tc48_other_model_version_falls_back_to_global_threshold PASSED [ 35%]
+tests/a4/test_age_thresholds.py::test_tc49_missing_age_uses_global_threshold PASSED [ 37%]
+tests/a4/test_age_thresholds.py::test_tc50_feature_off_when_no_path_configured PASSED [ 39%]
+tests/a4/test_age_thresholds.py::test_tc51_missing_threshold_file_is_rejected_and_booking_continues PASSED [ 41%]
+tests/a4/test_age_thresholds.py::test_tc52_invalid_threshold_file_is_rejected[not-json] PASSED [ 43%]
+tests/a4/test_age_thresholds.py::test_tc52_invalid_threshold_file_is_rejected[json-array] PASSED [ 45%]
+tests/a4/test_age_thresholds.py::test_tc52_invalid_threshold_file_is_rejected[wrong-split] PASSED [ 47%]
+tests/a4/test_age_thresholds.py::test_tc52_invalid_threshold_file_is_rejected[empty-model-version] PASSED [ 50%]
+tests/a4/test_age_thresholds.py::test_tc52_invalid_threshold_file_is_rejected[wrong-bands] PASSED [ 52%]
+tests/a4/test_age_thresholds.py::test_tc52_invalid_threshold_file_is_rejected[missing-band] PASSED [ 54%]
+tests/a4/test_age_thresholds.py::test_tc52_invalid_threshold_file_is_rejected[unknown-band] PASSED [ 56%]
+tests/a4/test_age_thresholds.py::test_tc52_invalid_threshold_file_is_rejected[string-value] PASSED [ 58%]
+tests/a4/test_age_thresholds.py::test_tc52_invalid_threshold_file_is_rejected[bool-value] PASSED [ 60%]
+tests/a4/test_age_thresholds.py::test_tc52_invalid_threshold_file_is_rejected[negative-value] PASSED [ 62%]
+tests/a4/test_age_thresholds.py::test_tc52_invalid_threshold_file_is_rejected[above-one] PASSED [ 64%]
+tests/a4/test_age_thresholds.py::test_tc52_invalid_threshold_file_is_rejected[above-review-high] PASSED [ 66%]
+tests/a4/test_age_thresholds.py::test_tc52_invalid_threshold_file_is_rejected[nan-value] PASSED [ 68%]
+tests/a4/test_age_thresholds.py::test_tc53_invalid_threshold_file_does_not_stop_booking_and_uses_global PASSED [ 70%]
+tests/a4/test_age_thresholds.py::test_tc54_malformed_ai_output_for_age_65_uses_fallback_and_review[raw0] PASSED [ 72%]
+tests/a4/test_age_thresholds.py::test_tc54_malformed_ai_output_for_age_65_uses_fallback_and_review[raw1] PASSED [ 75%]
+tests/a4/test_age_thresholds.py::test_tc54_malformed_ai_output_for_age_65_uses_fallback_and_review[raw2] PASSED [ 77%]
+tests/a4/test_age_thresholds.py::test_tc54_malformed_ai_output_for_age_65_uses_fallback_and_review[raw3] PASSED [ 79%]
+tests/a4/test_age_thresholds.py::test_tc54_malformed_ai_output_for_age_65_uses_fallback_and_review[raw4] PASSED [ 81%]
+tests/a4/test_age_thresholds.py::test_tc54_malformed_ai_output_for_age_65_uses_fallback_and_review[raw5] PASSED [ 83%]
+tests/a4/test_age_thresholds.py::test_tc54_malformed_ai_output_for_age_65_uses_fallback_and_review[not-json] PASSED [ 85%]
+tests/a4/test_age_thresholds.py::test_tc54_malformed_ai_output_for_age_65_uses_fallback_and_review[raw7] PASSED [ 87%]
+tests/a4/test_age_thresholds.py::test_tc55_ai_timeout_for_age_65_uses_fallback PASSED [ 89%]
+tests/a4/test_age_thresholds.py::test_tc56_ai_error_for_age_65_uses_fallback_and_is_accepted[error0] PASSED [ 91%]
+tests/a4/test_age_thresholds.py::test_tc56_ai_error_for_age_65_uses_fallback_and_is_accepted[error1] PASSED [ 93%]
+tests/a4/test_age_thresholds.py::test_tc57_ai_disabled_for_age_65_ignores_age_thresholds PASSED [ 95%]
+tests/a4/test_age_thresholds.py::test_tc58_age_is_computed_on_appointment_date_and_sent_to_model PASSED [ 97%]
+tests/a4/test_age_thresholds.py::test_tc59_age_band_is_stored_in_audit_log_only_when_used PASSED [100%]
+
+============================== 48 passed in 0.36s ==============================

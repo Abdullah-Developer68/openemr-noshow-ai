@@ -1,0 +1,6 @@
+config/settings.py                      43      1    98%
+noshow/services/age_thresholds.py       75      1    99%
+noshow/services/booking_service.py     129      9    93%
+noshow/services/decision_policy.py      49      0   100%
+TOTAL                                  894     35    96%
+119 passed in 27.26s

@@ -1,4 +1,4 @@
-# OpenEMR No-Show AI: working prototype (CSE325 Assignment 03)
+# OpenEMR No-Show AI: working prototype (CSE325 Assignments 03 and 04)
 
 A working Python prototype of the AI-assisted appointment booking feature designed in
 Assignments 1 and 2. It simulates the OpenEMR calendar tables (plus the four `ai_*` tables
@@ -69,3 +69,24 @@ script fetches it and verifies its checksum. Neighbourhood is not used as a feat
   data). Red-flag keyword rules are used instead.
 - A command-line interface stands in for the OpenEMR screens from Assignment 2.
 - Test ROC-AUC is 0.729, below the 0.82 target set in Assignment 1. See the report.
+
+## Assignment 4: V2 and the three-version comparison
+
+Tags: `a3-final` is the Assignment 3 submission (V1); `a4-final` is this version (V2).
+
+V2 adds one review threshold per age band (0-12, 13-35, 36-64, 65+), fitted on the
+validation split only, because V1 almost never flagged patients aged 65+ (A3 error analysis,
+risk R-06). It changes only the LOW/MEDIUM boundary; the HIGH/overbooking boundary is the same.
+
+```bash
+python -m scripts.make_testset            # data/a4/testset.csv: 30 new cases (seed 2026)
+python -m scripts.calibrate_thresholds    # models/age_thresholds.json (validation split only)
+pytest -m "" -v                           # A3 suite + new tests TC-40..TC-59 (tests/a4)
+python -m scripts.evaluate_a4             # V0, V1 (exported from tag a3-final), V2 -> results/a4/results.csv
+python -m scripts.evaluate_a4_full        # same versions on all 26,450 test-period rows
+```
+
+- Plan, pass rule and acceptance criteria (committed before the runs): `docs/a4/evaluation_plan.md`
+- Prompts and raw outputs of every AI tool used: `docs/a4/ai_log/`
+- Test outputs (regression on V1 and V2, new tests, evaluation runs): `docs/a4/test_reports/`
+- Switch V2 off (V1 behaviour): `NOSHOW_AGE_THRESHOLDS_PATH=` (empty)
